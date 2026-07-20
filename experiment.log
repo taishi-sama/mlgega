@@ -1,0 +1,959 @@
+2026-07-20T17:02:02.503561Z  INFO burn_train::learner::supervised::strategies::single::epoch: Executing training step for epoch 1
+2026-07-20T17:02:02.505760Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 1
+2026-07-20T17:02:02.678014Z  INFO cubecl_runtime::tune::tune_cache: Load autotune cache ...
+2026-07-20T17:02:02.678045Z  INFO cubecl_runtime::tune::tune_cache: Loaded 13 autotune cached entries
+2026-07-20T17:02:02.678157Z  INFO cubecl_runtime::tune::tune_cache: Load autotune cache ...
+2026-07-20T17:02:02.678173Z  INFO cubecl_runtime::tune::tune_cache: Loaded 15 autotune cached entries
+2026-07-20T17:02:02.775612Z  INFO cubecl_runtime::tune::tune_cache: Load autotune cache ...
+2026-07-20T17:02:02.775663Z  INFO cubecl_runtime::tune::tune_cache: Loaded 79 autotune cached entries
+2026-07-20T17:02:05.797542Z  INFO cubecl_runtime::tune::tune_cache: Load autotune cache ...
+2026-07-20T17:02:05.797575Z  INFO cubecl_runtime::tune::tune_cache: Loaded 35 autotune cached entries
+2026-07-20T17:02:05.798025Z  INFO cubecl_runtime::tune::tune_cache: Load autotune cache ...
+2026-07-20T17:02:05.798044Z  INFO cubecl_runtime::tune::tune_cache: Loaded 21 autotune cached entries
+2026-07-20T17:02:16.109484Z  INFO cubecl_runtime::tune::tune_cache: Load autotune cache ...
+2026-07-20T17:02:16.109515Z  INFO cubecl_runtime::tune::tune_cache: Loaded 1 autotune cached entries
+2026-07-20T17:02:23.365556Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 2
+2026-07-20T17:02:33.554681Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 3
+2026-07-20T17:02:33.844181Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 4
+2026-07-20T17:02:33.889315Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 5
+2026-07-20T17:02:43.483817Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 6
+2026-07-20T17:02:45.004154Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 7
+2026-07-20T17:02:45.069643Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 8
+2026-07-20T17:02:45.099171Z  INFO cubecl_runtime::tune::tuner: Tuning FusedMatmulAutotuneKey - MatmulKey: MatmulAutotuneKey { definition: MatmulProblemDefinition { m: 128, n: 512, k: 512, lhs_pow2_factor: 4, lhs_stride_factor: 9, rhs_pow2_factor: 4, rhs_stride_factor: 9, elem_lhs: Scalar(Float(F32)), elem_rhs: Scalar(Float(F32)), elem_out: Scalar(Float(F32)), matrix_layout_lhs: Contiguous, matrix_layout_rhs: MildlyPermuted { transposed: true, batch_swap: false } }, analysis: MatmulAutotuneAnalysis { scale_global: Small, kind: General } }, NumOutBuffers: 1, NumOps: 4
+2026-07-20T17:02:45.286495Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 9
+2026-07-20T17:02:45.348362Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 10
+2026-07-20T17:02:45.349922Z  INFO cubecl_runtime::tune::tuner: Tuning FusedMatmulAutotuneKey - MatmulKey: MatmulAutotuneKey { definition: MatmulProblemDefinition { m: 128, n: 512, k: 512, lhs_pow2_factor: 4, lhs_stride_factor: 9, rhs_pow2_factor: 4, rhs_stride_factor: 9, elem_lhs: Scalar(Float(F32)), elem_rhs: Scalar(Float(F32)), elem_out: Scalar(Float(F32)), matrix_layout_lhs: Contiguous, matrix_layout_rhs: Contiguous }, analysis: MatmulAutotuneAnalysis { scale_global: Small, kind: General } }, NumOutBuffers: 1, NumOps: 8
+2026-07-20T17:02:45.863882Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 11
+2026-07-20T17:02:46.244234Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 12
+2026-07-20T17:02:47.531562Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 13
+2026-07-20T17:02:47.637819Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 14
+2026-07-20T17:02:47.689678Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 15
+2026-07-20T17:02:47.751140Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 16
+2026-07-20T17:02:47.866003Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 17
+2026-07-20T17:02:47.946611Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 18
+2026-07-20T17:02:48.002941Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 19
+2026-07-20T17:02:48.094844Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 20
+2026-07-20T17:02:48.228742Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 21
+2026-07-20T17:02:48.231108Z  INFO cubecl_runtime::tune::tuner: Tuning FusedBroadcastedReduceAutotuneKey - ReduceKey: ReduceAutotuneKey { elem_input: Float(F32), elem_output: Float(F32), elem_acc: Float(F32), axis_is_contiguous: true, vector_size: 1024, vector_count: 4096 }, FuseNumReads: 4, FuseNumWrites: 8, FuseNumOps: 4, FuseNumBlocks: 2
+2026-07-20T17:02:48.233192Z  INFO cubecl_runtime::tune::tuner: Tuning FusedReduceAutotuneKey - ReduceKey: ReduceAutotuneKey { elem_input: Float(F32), elem_output: Float(F32), elem_acc: Float(F32), axis_is_contiguous: true, vector_size: 1024, vector_count: 4096 }, FuseNumReads: 2, FuseNumWrites: 4, FuseNumOps: 2
+2026-07-20T17:02:48.478154Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 22
+2026-07-20T17:02:48.535595Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 23
+2026-07-20T17:02:48.547999Z  INFO cubecl_runtime::tune::tuner: Tuning FusedBroadcastedReduceAutotuneKey - ReduceKey: ReduceAutotuneKey { elem_input: Float(F32), elem_output: Float(F32), elem_acc: Float(F32), axis_is_contiguous: true, vector_size: 64, vector_count: 32768 }, FuseNumReads: 8, FuseNumWrites: 8, FuseNumOps: 4, FuseNumBlocks: 2
+2026-07-20T17:02:48.548934Z  INFO cubecl_runtime::tune::tuner: Tuning FusedReduceAutotuneKey - ReduceKey: ReduceAutotuneKey { elem_input: Float(F32), elem_output: Float(F32), elem_acc: Float(F32), axis_is_contiguous: true, vector_size: 64, vector_count: 32768 }, FuseNumReads: 2, FuseNumWrites: 2, FuseNumOps: 1
+2026-07-20T17:02:48.560435Z  INFO cubecl_runtime::tune::tuner: Tuning ReduceAutotuneKey - ElemInput: Float(F32), ElemOutput: Float(F32), ElemAcc: Float(F32), AxisIsContiguous: true, VectorSize: 64, VectorCount: 32768
+2026-07-20T17:02:48.766070Z  INFO cubecl_runtime::tune::tuner: Tuning FusedReduceAutotuneKey - ReduceKey: ReduceAutotuneKey { elem_input: Float(F32), elem_output: Float(F32), elem_acc: Float(F32), axis_is_contiguous: true, vector_size: 64, vector_count: 32768 }, FuseNumReads: 2, FuseNumWrites: 4, FuseNumOps: 2
+2026-07-20T17:02:48.902345Z  INFO cubecl_runtime::tune::tuner: Tuning MatmulAutotuneKey - Definition: MatmulProblemDefinition { m: 64, n: 32, k: 64, lhs_pow2_factor: 1, lhs_stride_factor: 3, rhs_pow2_factor: 0, rhs_stride_factor: 0, elem_lhs: Scalar(Float(F32)), elem_rhs: Scalar(Float(F32)), elem_out: Scalar(Float(F32)), matrix_layout_lhs: Contiguous, matrix_layout_rhs: HighlyPermuted }, Analysis: MatmulAutotuneAnalysis { scale_global: Small, kind: General }
+2026-07-20T17:02:49.068027Z  INFO cubecl_runtime::tune::tuner: Tuning MatmulAutotuneKey - Definition: MatmulProblemDefinition { m: 64, n: 32, k: 64, lhs_pow2_factor: 1, lhs_stride_factor: 3, rhs_pow2_factor: 0, rhs_stride_factor: 0, elem_lhs: Scalar(Float(F32)), elem_rhs: Scalar(Float(F32)), elem_out: Scalar(Float(F32)), matrix_layout_lhs: MildlyPermuted { transposed: true, batch_swap: false }, matrix_layout_rhs: HighlyPermuted }, Analysis: MatmulAutotuneAnalysis { scale_global: Small, kind: General }
+2026-07-20T17:02:49.208429Z  INFO cubecl_runtime::tune::tuner: Tuning MatmulAutotuneKey - Definition: MatmulProblemDefinition { m: 32, n: 64, k: 64, lhs_pow2_factor: 0, lhs_stride_factor: 0, rhs_pow2_factor: 1, rhs_stride_factor: 3, elem_lhs: Scalar(Float(F32)), elem_rhs: Scalar(Float(F32)), elem_out: Scalar(Float(F32)), matrix_layout_lhs: HighlyPermuted, matrix_layout_rhs: Contiguous }, Analysis: MatmulAutotuneAnalysis { scale_global: Small, kind: General }
+2026-07-20T17:02:49.357187Z  INFO cubecl_runtime::tune::tuner: Tuning MatmulAutotuneKey - Definition: MatmulProblemDefinition { m: 64, n: 2048, k: 512, lhs_pow2_factor: 4, lhs_stride_factor: 9, rhs_pow2_factor: 4, rhs_stride_factor: 9, elem_lhs: Scalar(Float(F32)), elem_rhs: Scalar(Float(F32)), elem_out: Scalar(Float(F32)), matrix_layout_lhs: Contiguous, matrix_layout_rhs: MildlyPermuted { transposed: true, batch_swap: false } }, Analysis: MatmulAutotuneAnalysis { scale_global: Medium, kind: General }
+2026-07-20T17:02:49.945996Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 24
+2026-07-20T17:02:50.003164Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 25
+2026-07-20T17:02:50.054492Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 26
+2026-07-20T17:02:50.056917Z  INFO cubecl_runtime::tune::tuner: Tuning FusedBroadcastedReduceAutotuneKey - ReduceKey: ReduceAutotuneKey { elem_input: Float(F32), elem_output: Float(F32), elem_acc: Float(F32), axis_is_contiguous: true, vector_size: 256, vector_count: 32768 }, FuseNumReads: 4, FuseNumWrites: 8, FuseNumOps: 4, FuseNumBlocks: 2
+2026-07-20T17:02:50.198024Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 27
+2026-07-20T17:02:50.283386Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 28
+2026-07-20T17:02:50.382580Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 29
+2026-07-20T17:02:50.454325Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 30
+2026-07-20T17:02:50.555178Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 31
+2026-07-20T17:02:50.632135Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 32
+2026-07-20T17:02:50.663576Z  INFO cubecl_runtime::tune::tuner: Tuning FusedMatmulAutotuneKey - MatmulKey: MatmulAutotuneKey { definition: MatmulProblemDefinition { m: 64, n: 2048, k: 512, lhs_pow2_factor: 4, lhs_stride_factor: 9, rhs_pow2_factor: 4, rhs_stride_factor: 10, elem_lhs: Scalar(Float(F32)), elem_rhs: Scalar(Float(F32)), elem_out: Scalar(Float(F32)), matrix_layout_lhs: Contiguous, matrix_layout_rhs: Contiguous }, analysis: MatmulAutotuneAnalysis { scale_global: Medium, kind: General } }, NumOutBuffers: 2, NumOps: 16
+2026-07-20T17:02:51.547924Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 33
+2026-07-20T17:02:51.548689Z  INFO cubecl_runtime::tune::tuner: Tuning MatmulAutotuneKey - Definition: MatmulProblemDefinition { m: 128, n: 32, k: 128, lhs_pow2_factor: 4, lhs_stride_factor: 7, rhs_pow2_factor: 0, rhs_stride_factor: 0, elem_lhs: Scalar(Float(F32)), elem_rhs: Scalar(Float(F32)), elem_out: Scalar(Float(F32)), matrix_layout_lhs: Contiguous, matrix_layout_rhs: HighlyPermuted }, Analysis: MatmulAutotuneAnalysis { scale_global: Small, kind: General }
+2026-07-20T17:02:51.828798Z  INFO cubecl_runtime::tune::tuner: Tuning MatmulAutotuneKey - Definition: MatmulProblemDefinition { m: 128, n: 32, k: 128, lhs_pow2_factor: 4, lhs_stride_factor: 7, rhs_pow2_factor: 0, rhs_stride_factor: 0, elem_lhs: Scalar(Float(F32)), elem_rhs: Scalar(Float(F32)), elem_out: Scalar(Float(F32)), matrix_layout_lhs: MildlyPermuted { transposed: true, batch_swap: false }, matrix_layout_rhs: HighlyPermuted }, Analysis: MatmulAutotuneAnalysis { scale_global: Small, kind: General }
+2026-07-20T17:02:51.969844Z  INFO cubecl_runtime::tune::tuner: Tuning MatmulAutotuneKey - Definition: MatmulProblemDefinition { m: 32, n: 128, k: 128, lhs_pow2_factor: 0, lhs_stride_factor: 0, rhs_pow2_factor: 4, rhs_stride_factor: 7, elem_lhs: Scalar(Float(F32)), elem_rhs: Scalar(Float(F32)), elem_out: Scalar(Float(F32)), matrix_layout_lhs: HighlyPermuted, matrix_layout_rhs: Contiguous }, Analysis: MatmulAutotuneAnalysis { scale_global: Small, kind: General }
+2026-07-20T17:02:52.012989Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 34
+2026-07-20T17:02:52.044739Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 35
+2026-07-20T17:02:52.091940Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 36
+2026-07-20T17:02:52.183846Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 37
+2026-07-20T17:02:52.278538Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 38
+2026-07-20T17:02:52.357582Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 39
+2026-07-20T17:02:52.646071Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 40
+2026-07-20T17:02:52.694259Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 41
+2026-07-20T17:02:52.798144Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 42
+2026-07-20T17:02:52.888652Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 43
+2026-07-20T17:02:52.979659Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 44
+2026-07-20T17:02:53.049788Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 45
+2026-07-20T17:02:53.144289Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 46
+2026-07-20T17:02:53.225274Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 47
+2026-07-20T17:02:53.312259Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 48
+2026-07-20T17:02:53.424235Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 49
+2026-07-20T17:02:53.444503Z  INFO cubecl_runtime::tune::tuner: Tuning FusedMatmulAutotuneKey - MatmulKey: MatmulAutotuneKey { definition: MatmulProblemDefinition { m: 256, n: 2048, k: 512, lhs_pow2_factor: 4, lhs_stride_factor: 9, rhs_pow2_factor: 4, rhs_stride_factor: 10, elem_lhs: Scalar(Float(F32)), elem_rhs: Scalar(Float(F32)), elem_out: Scalar(Float(F32)), matrix_layout_lhs: Contiguous, matrix_layout_rhs: Contiguous }, analysis: MatmulAutotuneAnalysis { scale_global: Medium, kind: General } }, NumOutBuffers: 2, NumOps: 8
+2026-07-20T17:02:54.325262Z  INFO cubecl_runtime::tune::tuner: Tuning FusedMatmulAutotuneKey - MatmulKey: MatmulAutotuneKey { definition: MatmulProblemDefinition { m: 256, n: 512, k: 2048, lhs_pow2_factor: 4, lhs_stride_factor: 10, rhs_pow2_factor: 4, rhs_stride_factor: 9, elem_lhs: Scalar(Float(F32)), elem_rhs: Scalar(Float(F32)), elem_out: Scalar(Float(F32)), matrix_layout_lhs: Contiguous, matrix_layout_rhs: Contiguous }, analysis: MatmulAutotuneAnalysis { scale_global: Medium, kind: General } }, NumOutBuffers: 1, NumOps: 2
+2026-07-20T17:02:54.721573Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 50
+2026-07-20T17:02:54.783684Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 51
+2026-07-20T17:02:54.918156Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 52
+2026-07-20T17:02:55.071883Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 53
+2026-07-20T17:02:55.150672Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 54
+2026-07-20T17:02:55.222819Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 55
+2026-07-20T17:02:55.279996Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 56
+2026-07-20T17:02:55.345916Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 57
+2026-07-20T17:02:55.460913Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 58
+2026-07-20T17:02:55.462478Z  INFO cubecl_runtime::tune::tuner: Tuning FusedBroadcastedReduceAutotuneKey - ReduceKey: ReduceAutotuneKey { elem_input: Float(F32), elem_output: Float(F32), elem_acc: Float(F32), axis_is_contiguous: true, vector_size: 1024, vector_count: 512 }, FuseNumReads: 4, FuseNumWrites: 8, FuseNumOps: 8, FuseNumBlocks: 2
+2026-07-20T17:02:55.462902Z  INFO cubecl_runtime::tune::tuner: Tuning FusedReduceAutotuneKey - ReduceKey: ReduceAutotuneKey { elem_input: Float(F32), elem_output: Float(F32), elem_acc: Float(F32), axis_is_contiguous: true, vector_size: 1024, vector_count: 512 }, FuseNumReads: 1, FuseNumWrites: 4, FuseNumOps: 4
+2026-07-20T17:02:55.623502Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 59
+2026-07-20T17:02:55.664549Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 60
+2026-07-20T17:02:55.733373Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 61
+2026-07-20T17:02:55.736848Z  INFO cubecl_runtime::tune::tuner: Tuning FusedReduceAutotuneKey - ReduceKey: ReduceAutotuneKey { elem_input: Float(F32), elem_output: Float(F32), elem_acc: Float(F32), axis_is_contiguous: true, vector_size: 1024, vector_count: 4096 }, FuseNumReads: 2, FuseNumWrites: 2, FuseNumOps: 1
+2026-07-20T17:02:56.081847Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 62
+2026-07-20T17:02:56.138043Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 63
+2026-07-20T17:02:56.213929Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 64
+2026-07-20T17:02:56.290147Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 65
+2026-07-20T17:02:56.372981Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 66
+2026-07-20T17:02:56.466324Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 67
+2026-07-20T17:02:56.564275Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 68
+2026-07-20T17:02:56.638736Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 69
+2026-07-20T17:02:56.725709Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 70
+2026-07-20T17:02:56.805145Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 71
+2026-07-20T17:02:56.881772Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 72
+2026-07-20T17:02:56.948044Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 73
+2026-07-20T17:02:57.011664Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 74
+2026-07-20T17:02:57.094444Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 75
+2026-07-20T17:02:57.176181Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 76
+2026-07-20T17:02:57.262089Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 77
+2026-07-20T17:02:57.349538Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 78
+2026-07-20T17:02:57.426460Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 79
+2026-07-20T17:02:57.506402Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 80
+2026-07-20T17:02:57.589011Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 81
+2026-07-20T17:02:57.647358Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 82
+2026-07-20T17:02:57.718333Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 83
+2026-07-20T17:02:57.793306Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 84
+2026-07-20T17:02:57.794415Z  INFO cubecl_runtime::tune::tuner: Tuning MatmulAutotuneKey - Definition: MatmulProblemDefinition { m: 128, n: 32, k: 128, lhs_pow2_factor: 4, lhs_stride_factor: 9, rhs_pow2_factor: 0, rhs_stride_factor: 0, elem_lhs: Scalar(Float(F32)), elem_rhs: Scalar(Float(F32)), elem_out: Scalar(Float(F32)), matrix_layout_lhs: Contiguous, matrix_layout_rhs: HighlyPermuted }, Analysis: MatmulAutotuneAnalysis { scale_global: Small, kind: General }
+2026-07-20T17:03:14.643148Z  INFO cubecl_runtime::tune::tuner: Tuning MatmulAutotuneKey - Definition: MatmulProblemDefinition { m: 128, n: 32, k: 128, lhs_pow2_factor: 4, lhs_stride_factor: 9, rhs_pow2_factor: 0, rhs_stride_factor: 0, elem_lhs: Scalar(Float(F32)), elem_rhs: Scalar(Float(F32)), elem_out: Scalar(Float(F32)), matrix_layout_lhs: MildlyPermuted { transposed: true, batch_swap: false }, matrix_layout_rhs: HighlyPermuted }, Analysis: MatmulAutotuneAnalysis { scale_global: Small, kind: General }
+2026-07-20T17:03:18.022185Z  INFO cubecl_runtime::tune::tuner: Tuning MatmulAutotuneKey - Definition: MatmulProblemDefinition { m: 32, n: 128, k: 128, lhs_pow2_factor: 0, lhs_stride_factor: 0, rhs_pow2_factor: 4, rhs_stride_factor: 9, elem_lhs: Scalar(Float(F32)), elem_rhs: Scalar(Float(F32)), elem_out: Scalar(Float(F32)), matrix_layout_lhs: HighlyPermuted, matrix_layout_rhs: Contiguous }, Analysis: MatmulAutotuneAnalysis { scale_global: Small, kind: General }
+2026-07-20T17:03:21.482314Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 85
+2026-07-20T17:03:21.652619Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 86
+2026-07-20T17:03:21.715130Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 87
+2026-07-20T17:03:21.807692Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 88
+2026-07-20T17:03:21.882815Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 89
+2026-07-20T17:03:21.972428Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 90
+2026-07-20T17:03:22.060172Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 91
+2026-07-20T17:03:22.159197Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 92
+2026-07-20T17:03:22.225904Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 93
+2026-07-20T17:03:22.287947Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 94
+2026-07-20T17:03:22.367051Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 95
+2026-07-20T17:03:22.451703Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 96
+2026-07-20T17:03:22.529790Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 97
+2026-07-20T17:03:22.616663Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 98
+2026-07-20T17:03:22.689484Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 99
+2026-07-20T17:03:22.774978Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 100
+2026-07-20T17:03:22.848585Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 101
+2026-07-20T17:03:22.934679Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 102
+2026-07-20T17:03:23.032017Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 103
+2026-07-20T17:03:23.328220Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 104
+2026-07-20T17:03:23.405609Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 105
+2026-07-20T17:03:23.497002Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 106
+2026-07-20T17:03:23.567685Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 107
+2026-07-20T17:03:23.642320Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 108
+2026-07-20T17:03:23.740033Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 109
+2026-07-20T17:03:23.831751Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 110
+2026-07-20T17:03:23.922693Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 111
+2026-07-20T17:03:24.039335Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 112
+2026-07-20T17:03:24.141239Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 113
+2026-07-20T17:03:24.220204Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 114
+2026-07-20T17:03:24.275797Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 115
+2026-07-20T17:03:24.277579Z  INFO cubecl_runtime::tune::tuner: Tuning MatmulAutotuneKey - Definition: MatmulProblemDefinition { m: 256, n: 32, k: 256, lhs_pow2_factor: 2, lhs_stride_factor: 4, rhs_pow2_factor: 0, rhs_stride_factor: 0, elem_lhs: Scalar(Float(F32)), elem_rhs: Scalar(Float(F32)), elem_out: Scalar(Float(F32)), matrix_layout_lhs: Contiguous, matrix_layout_rhs: HighlyPermuted }, Analysis: MatmulAutotuneAnalysis { scale_global: Small, kind: General }
+2026-07-20T17:03:24.443721Z  INFO cubecl_runtime::tune::tuner: Tuning MatmulAutotuneKey - Definition: MatmulProblemDefinition { m: 256, n: 32, k: 256, lhs_pow2_factor: 2, lhs_stride_factor: 4, rhs_pow2_factor: 0, rhs_stride_factor: 0, elem_lhs: Scalar(Float(F32)), elem_rhs: Scalar(Float(F32)), elem_out: Scalar(Float(F32)), matrix_layout_lhs: MildlyPermuted { transposed: true, batch_swap: false }, matrix_layout_rhs: HighlyPermuted }, Analysis: MatmulAutotuneAnalysis { scale_global: Small, kind: General }
+2026-07-20T17:03:24.586806Z  INFO cubecl_runtime::tune::tuner: Tuning MatmulAutotuneKey - Definition: MatmulProblemDefinition { m: 32, n: 256, k: 256, lhs_pow2_factor: 0, lhs_stride_factor: 0, rhs_pow2_factor: 2, rhs_stride_factor: 4, elem_lhs: Scalar(Float(F32)), elem_rhs: Scalar(Float(F32)), elem_out: Scalar(Float(F32)), matrix_layout_lhs: HighlyPermuted, matrix_layout_rhs: Contiguous }, Analysis: MatmulAutotuneAnalysis { scale_global: Small, kind: General }
+2026-07-20T17:03:24.633875Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 116
+2026-07-20T17:03:24.683992Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 117
+2026-07-20T17:03:24.786751Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 118
+2026-07-20T17:03:24.869704Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 119
+2026-07-20T17:03:25.082544Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 120
+2026-07-20T17:03:25.124475Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 121
+2026-07-20T17:03:25.257272Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 122
+2026-07-20T17:03:25.305209Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 123
+2026-07-20T17:03:25.413095Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 124
+2026-07-20T17:03:25.537664Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 125
+2026-07-20T17:03:25.610161Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 126
+2026-07-20T17:03:25.687228Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 127
+2026-07-20T17:03:25.762058Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 128
+2026-07-20T17:03:25.836901Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 129
+2026-07-20T17:03:25.941793Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 130
+2026-07-20T17:03:26.021414Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 131
+2026-07-20T17:03:26.110993Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 132
+2026-07-20T17:03:26.135007Z  INFO cubecl_runtime::tune::tuner: Tuning FusedMatmulAutotuneKey - MatmulKey: MatmulAutotuneKey { definition: MatmulProblemDefinition { m: 512, n: 512, k: 512, lhs_pow2_factor: 4, lhs_stride_factor: 9, rhs_pow2_factor: 4, rhs_stride_factor: 9, elem_lhs: Scalar(Float(F32)), elem_rhs: Scalar(Float(F32)), elem_out: Scalar(Float(F32)), matrix_layout_lhs: Contiguous, matrix_layout_rhs: Contiguous }, analysis: MatmulAutotuneAnalysis { scale_global: Small, kind: General } }, NumOutBuffers: 1, NumOps: 4
+2026-07-20T17:03:38.445647Z ERROR mlgega::model: NaN poisoning detected!
+2026-07-20T17:03:38.445672Z ERROR mlgega::model: Inputs: Tensor {
+  data:
+[[50257, 1395, 88, ..., 50259, 50259, 50259],
+ [50257, 609, 993, ..., 50259, 50259, 50259],
+ [50257, 4460, 15503, ..., 50259, 50259, 50259],
+ [50257, 25484, 25, ..., 50259, 50259, 50259],
+ [50257, 509, 17786, ..., 23397, 6303, 48541],
+ [50257, 12466, 95, ..., 50259, 50259, 50259]],
+  shape:  [6, 502],
+  device:  Device<Wgpu(DefaultDevice)>,
+  kind:  "Int",
+  dtype:  "i32",
+}
+2026-07-20T17:03:38.463575Z ERROR mlgega::model: embedding_positions: Tensor {
+  data:
+[[[0.7769742, 0.7573843, -1.3120011, ..., 2.074719, 0.4659446, -0.2334431],
+  [-1.0294315, -0.96806633, -0.57816017, ..., -1.4428481, -0.37802044, -0.6486504],
+  [-0.8436198, 0.6603723, -0.100943126, ..., -1.2836224, 0.05092818, 0.3340123],
+  ...
+  [-1.3549854, 1.369076, -1.621808, ..., 0.15952416, 0.9370521, 0.806288],
+  [1.0622103, 0.8075622, 0.10364047, ..., -0.12619826, -0.018469024, -0.13947272],
+  [-1.069142, 1.1484584, -1.5838237, ..., -1.0898457, -0.42722964, -0.49477983]],
+ [[0.7769742, 0.7573843, -1.3120011, ..., 2.074719, 0.4659446, -0.2334431],
+  [-1.0294315, -0.96806633, -0.57816017, ..., -1.4428481, -0.37802044, -0.6486504],
+  [-0.8436198, 0.6603723, -0.100943126, ..., -1.2836224, 0.05092818, 0.3340123],
+  ...
+  [-1.3549854, 1.369076, -1.621808, ..., 0.15952416, 0.9370521, 0.806288],
+  [1.0622103, 0.8075622, 0.10364047, ..., -0.12619826, -0.018469024, -0.13947272],
+  [-1.069142, 1.1484584, -1.5838237, ..., -1.0898457, -0.42722964, -0.49477983]],
+ [[0.7769742, 0.7573843, -1.3120011, ..., 2.074719, 0.4659446, -0.2334431],
+  [-1.0294315, -0.96806633, -0.57816017, ..., -1.4428481, -0.37802044, -0.6486504],
+  [-0.8436198, 0.6603723, -0.100943126, ..., -1.2836224, 0.05092818, 0.3340123],
+  ...
+  [-1.3549854, 1.369076, -1.621808, ..., 0.15952416, 0.9370521, 0.806288],
+  [1.0622103, 0.8075622, 0.10364047, ..., -0.12619826, -0.018469024, -0.13947272],
+  [-1.069142, 1.1484584, -1.5838237, ..., -1.0898457, -0.42722964, -0.49477983]],
+ [[0.7769742, 0.7573843, -1.3120011, ..., 2.074719, 0.4659446, -0.2334431],
+  [-1.0294315, -0.96806633, -0.57816017, ..., -1.4428481, -0.37802044, -0.6486504],
+  [-0.8436198, 0.6603723, -0.100943126, ..., -1.2836224, 0.05092818, 0.3340123],
+  ...
+  [-1.3549854, 1.369076, -1.621808, ..., 0.15952416, 0.9370521, 0.806288],
+  [1.0622103, 0.8075622, 0.10364047, ..., -0.12619826, -0.018469024, -0.13947272],
+  [-1.069142, 1.1484584, -1.5838237, ..., -1.0898457, -0.42722964, -0.49477983]],
+ [[0.7769742, 0.7573843, -1.3120011, ..., 2.074719, 0.4659446, -0.2334431],
+  [-1.0294315, -0.96806633, -0.57816017, ..., -1.4428481, -0.37802044, -0.6486504],
+  [-0.8436198, 0.6603723, -0.100943126, ..., -1.2836224, 0.05092818, 0.3340123],
+  ...
+  [-1.3549854, 1.369076, -1.621808, ..., 0.15952416, 0.9370521, 0.806288],
+  [1.0622103, 0.8075622, 0.10364047, ..., -0.12619826, -0.018469024, -0.13947272],
+  [-1.069142, 1.1484584, -1.5838237, ..., -1.0898457, -0.42722964, -0.49477983]],
+ [[0.7769742, 0.7573843, -1.3120011, ..., 2.074719, 0.4659446, -0.2334431],
+  [-1.0294315, -0.96806633, -0.57816017, ..., -1.4428481, -0.37802044, -0.6486504],
+  [-0.8436198, 0.6603723, -0.100943126, ..., -1.2836224, 0.05092818, 0.3340123],
+  ...
+  [-1.3549854, 1.369076, -1.621808, ..., 0.15952416, 0.9370521, 0.806288],
+  [1.0622103, 0.8075622, 0.10364047, ..., -0.12619826, -0.018469024, -0.13947272],
+  [-1.069142, 1.1484584, -1.5838237, ..., -1.0898457, -0.42722964, -0.49477983]]],
+  shape:  [6, 502, 384],
+  device:  Device<Autodiff(Wgpu(DefaultDevice))>,
+  kind:  "Float",
+  dtype:  "f32",
+}
+2026-07-20T17:03:38.491107Z ERROR mlgega::model: embedding_tokens: Tensor {
+  data:
+[[[-0.37501225, -0.5039326, 0.17502603, ..., -0.7461571, 2.0963829, -1.1518964],
+  [0.40234664, -0.59604096, 0.23040622, ..., 1.2942148, 2.1334035, 1.0928289],
+  [1.7579591, -0.73808396, 0.04386336, ..., 1.063766, -0.9862736, 0.6156897],
+  ...
+  [0.21591279, 0.51799643, -0.19639252, ..., -1.4855897, -0.8647113, 0.7108203],
+  [0.21591279, 0.51799643, -0.19639252, ..., -1.4855897, -0.8647113, 0.7108203],
+  [0.21591279, 0.51799643, -0.19639252, ..., -1.4855897, -0.8647113, 0.7108203]],
+ [[-0.37501225, -0.5039326, 0.17502603, ..., -0.7461571, 2.0963829, -1.1518964],
+  [-0.11850971, -1.7997444, 1.3953444, ..., 0.07079328, -1.0772878, 0.824019],
+  [0.12396862, 1.8431668, 0.3618014, ..., -1.8496001, -0.04069425, 0.014803668],
+  ...
+  [0.21591279, 0.51799643, -0.19639252, ..., -1.4855897, -0.8647113, 0.7108203],
+  [0.21591279, 0.51799643, -0.19639252, ..., -1.4855897, -0.8647113, 0.7108203],
+  [0.21591279, 0.51799643, -0.19639252, ..., -1.4855897, -0.8647113, 0.7108203]],
+ [[-0.37501225, -0.5039326, 0.17502603, ..., -0.7461571, 2.0963829, -1.1518964],
+  [-1.918103, 0.37044525, -0.16224986, ..., 1.083674, 0.49950144, -0.41380778],
+  [-0.31983635, 1.1449753, 1.1387008, ..., -0.91102445, 1.5488935, 0.9168267],
+  ...
+  [0.21591279, 0.51799643, -0.19639252, ..., -1.4855897, -0.8647113, 0.7108203],
+  [0.21591279, 0.51799643, -0.19639252, ..., -1.4855897, -0.8647113, 0.7108203],
+  [0.21591279, 0.51799643, -0.19639252, ..., -1.4855897, -0.8647113, 0.7108203]],
+ [[-0.37501225, -0.5039326, 0.17502603, ..., -0.7461571, 2.0963829, -1.1518964],
+  [-0.28079572, 0.113155596, 0.43290597, ..., 0.07281236, -0.14720227, -0.1965725],
+  [-0.37257773, 0.13387175, -0.044353824, ..., 2.0846336, -0.7181044, 0.8770124],
+  ...
+  [0.21591279, 0.51799643, -0.19639252, ..., -1.4855897, -0.8647113, 0.7108203],
+  [0.21591279, 0.51799643, -0.19639252, ..., -1.4855897, -0.8647113, 0.7108203],
+  [0.21591279, 0.51799643, -0.19639252, ..., -1.4855897, -0.8647113, 0.7108203]],
+ [[-0.37501225, -0.5039326, 0.17502603, ..., -0.7461571, 2.0963829, -1.1518964],
+  [-0.53916335, -0.20909673, -0.2860381, ..., 0.052287437, 1.4233018, -0.34788305],
+  [0.68096805, -1.1431259, -2.3447564, ..., -0.29374462, 0.45517007, 1.8583859],
+  ...
+  [0.18370225, 0.85860723, -0.757576, ..., -0.13452375, 0.3608128, 0.5162926],
+  [1.7913046, 0.4287551, -0.32994574, ..., -1.4215971, 0.27026832, 0.13817811],
+  [0.0062503284, 1.693133, -0.31173205, ..., 1.8560067, -1.6619713, 0.19598804]],
+ [[-0.37501225, -0.5039326, 0.17502603, ..., -0.7461571, 2.0963829, -1.1518964],
+  [-0.09499085, 1.2785192, -0.28256294, ..., 0.93643594, -1.2591722, 0.37808037],
+  [1.9556897, -0.990486, -1.4006585, ..., -1.597443, -1.3701245, 0.9018772],
+  ...
+  [0.21591279, 0.51799643, -0.19639252, ..., -1.4855897, -0.8647113, 0.7108203],
+  [0.21591279, 0.51799643, -0.19639252, ..., -1.4855897, -0.8647113, 0.7108203],
+  [0.21591279, 0.51799643, -0.19639252, ..., -1.4855897, -0.8647113, 0.7108203]]],
+  shape:  [6, 502, 384],
+  device:  Device<Autodiff(Wgpu(DefaultDevice))>,
+  kind:  "Float",
+  dtype:  "f32",
+}
+2026-07-20T17:03:38.507713Z ERROR mlgega::model: mask_attn: Tensor {
+  data:
+[[[false, true, true, ..., true, true, true],
+  [false, false, true, ..., true, true, true],
+  [false, false, false, ..., true, true, true],
+  ...
+  [false, false, false, ..., false, true, true],
+  [false, false, false, ..., false, false, true],
+  [false, false, false, ..., false, false, false]],
+ [[false, true, true, ..., true, true, true],
+  [false, false, true, ..., true, true, true],
+  [false, false, false, ..., true, true, true],
+  ...
+  [false, false, false, ..., false, true, true],
+  [false, false, false, ..., false, false, true],
+  [false, false, false, ..., false, false, false]],
+ [[false, true, true, ..., true, true, true],
+  [false, false, true, ..., true, true, true],
+  [false, false, false, ..., true, true, true],
+  ...
+  [false, false, false, ..., false, true, true],
+  [false, false, false, ..., false, false, true],
+  [false, false, false, ..., false, false, false]],
+ [[false, true, true, ..., true, true, true],
+  [false, false, true, ..., true, true, true],
+  [false, false, false, ..., true, true, true],
+  ...
+  [false, false, false, ..., false, true, true],
+  [false, false, false, ..., false, false, true],
+  [false, false, false, ..., false, false, false]],
+ [[false, true, true, ..., true, true, true],
+  [false, false, true, ..., true, true, true],
+  [false, false, false, ..., true, true, true],
+  ...
+  [false, false, false, ..., false, true, true],
+  [false, false, false, ..., false, false, true],
+  [false, false, false, ..., false, false, false]],
+ [[false, true, true, ..., true, true, true],
+  [false, false, true, ..., true, true, true],
+  [false, false, false, ..., true, true, true],
+  ...
+  [false, false, false, ..., false, true, true],
+  [false, false, false, ..., false, false, true],
+  [false, false, false, ..., false, false, false]]],
+  shape:  [6, 502, 502],
+  device:  Device<Wgpu(DefaultDevice)>,
+  kind:  "Bool",
+  dtype:  "bool(u8)",
+}
+2026-07-20T17:03:38.531459Z ERROR mlgega::model: encoded: Tensor {
+  data:
+[[[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[0.72266054, 0.9398756, 0.3132844, ..., 2.3275552, 2.2359254, -0.38712198],
+  [-1.0315119, -1.7052667, 2.5929062, ..., 1.5599759, -0.3961248, 0.42898986],
+  [-1.90298, 0.36711872, 1.7006918, ..., -1.2673503, 0.14254189, 1.1444266],
+  ...
+  [-0.3938067, 0.024507128, -0.023800822, ..., 0.06876706, 0.06159848, -0.002438747],
+  [1.2486305, 0.1387277, 0.8296327, ..., -0.08199078, 0.3896255, 0.87496465],
+  [0.6427559, -0.26486415, -0.48589796, ..., -0.96334124, -0.87059385, -0.30749303]],
+ [[0.4709397, 0.48854065, -0.13427483, ..., 1.9870209, 1.5466326, -0.46620798],
+  [-2.5851681, 0.3183014, 1.885077, ..., 0.9711074, -0.5726813, 0.6559954],
+  [-0.6813372, 0.034397088, 1.8363954, ..., -0.68363523, 0.9370752, 0.6728897],
+  ...
+  [-0.41557723, 0.23902477, 0.230915, ..., -0.60967106, 0.30682045, -0.12988055],
+  [0.8173817, 0.5909914, -0.13556767, ..., -0.72347593, 0.8041794, 1.1703194],
+  [0.80101615, -0.20941517, -1.0883224, ..., -1.4414927, -0.87053066, -0.8685248]],
+ [[0.91154295, -0.6096451, 0.19573478, ..., 1.923993, 1.8015039, -1.6571778],
+  [-1.307396, -0.22519444, 1.281328, ..., 1.1138412, 0.13028298, 0.6961743],
+  [-1.2316704, -0.86309713, 1.1392742, ..., 0.9741597, 0.3132711, -0.27533895],
+  ...
+  [-0.7888539, 0.24638085, -0.3786449, ..., 0.3840766, 0.28471974, -0.11340912],
+  [1.5046724, -0.00051413063, -0.01730561, ..., 0.036078013, 0.25923824, 1.3528748],
+  [0.812566, -0.17854986, -0.8039125, ..., -0.6254668, -0.8159677, -0.3208948]],
+ [[0.4406073, -0.4456553, 0.22578634, ..., 1.5506685, 1.427142, -0.3988285],
+  [-1.2167319, -1.7353622, 0.5305088, ..., -0.8686563, 0.99243283, 0.88178664],
+  [-0.6372195, -0.8766395, -1.6847383, ..., -0.8099353, -0.42612404, 1.1987643],
+  ...
+  [-0.30515295, 0.2838922, -1.0747033, ..., -0.33707952, -0.44691718, 0.0192279],
+  [2.4140637, 0.79450846, -0.054905683, ..., -0.4437182, 0.89593333, 0.42949498],
+  [0.35118967, 1.0917627, -1.2615646, ..., 0.553962, -1.1080407, -0.77526325]],
+ [[-0.26658544, 0.014681735, 0.18154432, ..., 1.5702459, 1.5221149, -0.0066895937],
+  [-1.5514189, -0.2035538, 1.4916378, ..., 0.94933766, -1.0468653, 1.5906643],
+  [-1.6805586, -0.76766586, 1.0092229, ..., -0.9715543, -0.28305757, 0.8513018],
+  ...
+  [-0.2983618, 0.39263648, -0.21262626, ..., -0.36934218, 0.057075232, 0.4303731],
+  [1.0367008, 0.014231503, 0.31278417, ..., -0.06491828, -0.14467463, 0.96662754],
+  [0.45287564, -0.21184891, -0.23786686, ..., -1.3637706, -1.0849546, 0.020401001]]],
+  shape:  [6, 502, 384],
+  device:  Device<Autodiff(Wgpu(DefaultDevice))>,
+  kind:  "Float",
+  dtype:  "f32",
+}
+2026-07-20T17:03:38.544878Z ERROR mlgega::model: Output: Tensor {
+  data:
+[[[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[0.0630161, 0.004364347, 0.32778242, ..., 0.20209132, 0.33258045, -1.1808926],
+  [-0.17492919, 0.5965711, 0.57439137, ..., 1.2052226, 0.873506, -0.12949586],
+  [-0.123074606, -0.17569809, 0.5679786, ..., -0.25020733, 0.32571313, 0.4807169],
+  ...
+  [-0.3837806, -0.25942504, 0.63260853, ..., -0.080483854, -0.09620712, -1.5239933],
+  [-0.66364384, -0.41537803, 0.03294839, ..., 0.20108455, -0.12217, -1.2650315],
+  [-0.26161802, 0.30564612, 0.16943121, ..., -0.33818328, 0.08100731, -0.60547066]],
+ [[0.16252482, 0.2019879, 0.33027932, ..., -0.1267611, 0.280613, -0.90832794],
+  [-0.25336504, -0.65765184, 0.63299197, ..., 1.093722, 0.8369376, 0.9535228],
+  [-0.92473084, -0.23620333, 1.048422, ..., 0.4921857, 0.6256985, -0.012611581],
+  ...
+  [-0.48138198, -0.56921965, 0.16140598, ..., -0.18693145, -0.099559024, -1.5042841],
+  [-0.8856438, -0.65407366, 0.52178794, ..., 0.46810088, -0.2185345, -1.0104676],
+  [-0.28987557, 0.31462356, -0.014380533, ..., -0.25340474, -0.0060791206, -0.82593066]],
+ [[0.29416615, 0.39691612, -0.14349483, ..., -0.16689274, -0.0032973215, -0.129332],
+  [0.5676962, 0.3084397, 0.7944118, ..., 1.4258208, 0.021510705, -0.054800525],
+  [1.1672257, 0.5735355, 0.3974555, ..., 0.92996824, 0.208335, -0.2879312],
+  ...
+  [-0.3994346, -0.54215574, -0.004743375, ..., -0.24395987, -0.056417756, -1.0769447],
+  [-0.7434191, -0.69032913, 0.4440653, ..., 0.15409899, -0.42502683, -1.1507943],
+  [-0.78677917, 0.46768504, 0.229472, ..., -0.17017432, 0.05569484, -0.6956822]],
+ [[-0.1952798, 0.08693944, -0.28094402, ..., 0.14457491, 0.042023674, -0.6297581],
+  [0.2741581, -0.022719312, 0.736198, ..., 0.6581925, 0.09896575, -0.42505613],
+  [-0.23018645, 0.49819398, 0.5724442, ..., 0.479339, 1.0565932, -0.3375215],
+  ...
+  [-0.6750406, -0.25054258, 0.014251389, ..., 0.031286974, 0.64679974, -1.203996],
+  [0.28855577, -0.6527777, -0.32939908, ..., 0.4488327, -0.45256558, -1.4703195],
+  [-0.17276788, 0.9505087, -0.33519253, ..., -0.41498125, 0.18218157, -0.042724267]],
+ [[0.15008989, -0.06871916, -0.106658876, ..., -0.053126696, 0.4057423, -0.48892805],
+  [-0.08162056, -0.2588505, 0.52992445, ..., 0.65362597, 0.6772344, 0.117791474],
+  [0.032532748, 0.11881918, 0.87772083, ..., 0.7197328, 0.051926844, -0.024565924],
+  ...
+  [-0.6294158, -0.48339266, 0.084305525, ..., -0.37078035, 0.1328049, -1.5416571],
+  [-0.60368645, -0.3064405, 0.5351614, ..., 0.3984574, -0.12870085, -1.07794],
+  [-0.21148898, 0.5482229, -0.027194384, ..., -0.4786407, -0.15192688, -0.5979165]]],
+  shape:  [6, 502, 50260],
+  device:  Device<Autodiff(Wgpu(DefaultDevice))>,
+  kind:  "Float",
+  dtype:  "f32",
+}
+2026-07-20T17:03:43.665539Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 133
+2026-07-20T17:03:43.781328Z ERROR mlgega::model: NaN poisoning detected!
+2026-07-20T17:03:43.781380Z ERROR mlgega::model: Inputs: Tensor {
+  data:
+[[50257, 9925, 9071, 357, 14323, 489, 1431, 3999, 25, 10263, 237, 114, 33232, 113, 49426, 249, 26, 4569, 3999, 25, 5525, 239, 231, 33232, 113, 49426, 249, 26, 279, 3541, 259, 25, 575, 14064, 11556, 24247, 77, 354, 27092, 77, 26, 4642, 15231, 8, 318, 257, 9764, 9071, 2646, 3437, 290, 3159, 16002, 13, 50258, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259],
+ [50257, 30377, 10604, 13266, 318, 257, 9162, 5062, 416, 262, 2669, 360, 13, 34, 7874, 3106, 1281, 12, 10424, 7295, 1448, 911, 41686, 284, 11382, 13, 632, 373, 511, 717, 5062, 284, 307, 6264, 329, 16781, 4406, 13, 4900, 15430, 284, 257, 1688, 6167, 422, 262, 4795, 3167, 354, 585, 4406, 11472, 290, 41258, 617, 3296, 286, 262, 1448, 30377, 10604, 13266, 8302, 284, 307, 257, 9389, 2650, 17090, 10530, 12186, 355, 10084, 355, 21274, 1242, 12, 10823, 27240, 1281, 12, 30354, 7838, 3881, 290, 15504, 13],
+ [50257, 3982, 10267, 82, 10442, 318, 281, 1605, 3788, 1664, 9393, 287, 6244, 416, 47319, 28092, 35089, 44070, 290, 13067, 29010, 13, 632, 21126, 290, 4394, 4899, 290, 12782, 329, 3788, 6505, 319, 257, 4996, 286, 2478, 9554, 1390, 13302, 5605, 324, 3529, 4216, 34846, 5413, 764, 12884, 34879, 290, 4196, 338, 1395, 8189, 13, 50258, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259],
+ [50257, 2254, 5575, 5987, 72, 3961, 978, 5516, 73, 20551, 318, 257, 2839, 1524, 287, 14546, 2197, 3794, 326, 4394, 3707, 510, 284, 262, 19898, 1241, 13, 632, 318, 257, 763, 12, 18123, 864, 3594, 13398, 9901, 18552, 284, 12460, 5188, 5926, 968, 12517, 13, 632, 373, 4920, 287, 23859, 13, 383, 15190, 4438, 389, 5800, 290, 16127, 764, 50258, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259],
+ [50257, 383, 17987, 318, 262, 665, 44659, 5062, 416, 2679, 2866, 6147, 4097, 18162, 6183, 13, 383, 3496, 383, 9897, 318, 546, 5658, 10443, 13914, 508, 373, 3517, 43176, 3818, 1141, 262, 4498, 5416, 5978, 286, 32811, 284, 25859, 13, 50258, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259],
+ [50257, 29082, 18430, 25, 1374, 14842, 10442, 26179, 921, 1222, 3406, 2159, 318, 257, 1492, 3194, 416, 5199, 9261, 8127, 6198, 3199, 287, 6303, 13, 4366, 2074, 29082, 18430, 257, 1061, 12, 929, 284, 8127, 338, 2961, 6115, 42696, 17658, 8384, 329, 262, 4931, 286, 8472, 13565, 284, 10176, 663, 10838, 379, 262, 886, 286, 1123, 6843, 357, 5661, 640, 5292, 329, 2628, 2138, 621, 257, 13497, 9173, 737, 50258, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259]],
+  shape:  [6, 87],
+  device:  Device<Wgpu(DefaultDevice)>,
+  kind:  "Int",
+  dtype:  "i32",
+}
+2026-07-20T17:03:43.830387Z ERROR mlgega::model: embedding_positions: Tensor {
+  data:
+[[[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]]],
+  shape:  [6, 87, 384],
+  device:  Device<Autodiff(Wgpu(DefaultDevice))>,
+  kind:  "Float",
+  dtype:  "f32",
+}
+2026-07-20T17:03:43.846688Z ERROR mlgega::model: embedding_tokens: Tensor {
+  data:
+[[[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [0.29940554, -1.1166902, 1.7733209, ..., 0.878047, -0.9849445, 1.1171217],
+  [0.057603534, -1.647392, 0.105438985, ..., -0.29131308, -1.0698373, 2.1901917],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [-0.9357479, -0.39943814, -0.6711755, ..., 1.1153792, -0.81825554, -1.1825322],
+  [0.65362245, 1.052376, 0.032224372, ..., 0.52224, -0.6752583, -0.55989724],
+  ...
+  [0.40183863, -0.07819845, 0.24093314, ..., -0.3358952, -0.2389293, 1.6426486],
+  [-0.52422845, -0.8701074, -0.7433886, ..., 0.6467947, -1.4311438, -0.075794354],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [0.34327647, 0.4899016, -0.18238255, ..., -0.0662103, -0.020395229, -1.521331],
+  [-0.062211983, 0.23988964, 2.0389435, ..., -0.28209776, -0.5795371, -0.13194537],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [1.1217406, 0.027299795, -0.6063748, ..., 1.2750297, -0.374189, 1.5608684],
+  [0.19009212, 0.06338569, 0.8383705, ..., -2.3590286, 1.4352908, 0.16421393],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [-0.59881604, -0.6260367, 0.81036234, ..., -0.63503635, 0.05883236, -0.063867226],
+  [0.96598583, 0.92493314, -0.66222894, ..., 0.13366652, 0.5694039, -1.1027219],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [1.856338, 0.73472047, -0.07396222, ..., -0.44205654, -1.664217, -1.6525993],
+  [0.13872807, 2.0095916, 0.63895285, ..., 1.3754333, 2.0019984, -0.5503395],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]]],
+  shape:  [6, 87, 384],
+  device:  Device<Autodiff(Wgpu(DefaultDevice))>,
+  kind:  "Float",
+  dtype:  "f32",
+}
+2026-07-20T17:03:43.862661Z ERROR mlgega::model: mask_attn: Tensor {
+  data:
+[[[false, true, true, ..., true, true, true],
+  [false, false, true, ..., true, true, true],
+  [false, false, false, ..., true, true, true],
+  ...
+  [false, false, false, ..., false, true, true],
+  [false, false, false, ..., false, false, true],
+  [false, false, false, ..., false, false, false]],
+ [[false, true, true, ..., true, true, true],
+  [false, false, true, ..., true, true, true],
+  [false, false, false, ..., true, true, true],
+  ...
+  [false, false, false, ..., false, true, true],
+  [false, false, false, ..., false, false, true],
+  [false, false, false, ..., false, false, false]],
+ [[false, true, true, ..., true, true, true],
+  [false, false, true, ..., true, true, true],
+  [false, false, false, ..., true, true, true],
+  ...
+  [false, false, false, ..., false, true, true],
+  [false, false, false, ..., false, false, true],
+  [false, false, false, ..., false, false, false]],
+ [[false, true, true, ..., true, true, true],
+  [false, false, true, ..., true, true, true],
+  [false, false, false, ..., true, true, true],
+  ...
+  [false, false, false, ..., false, true, true],
+  [false, false, false, ..., false, false, true],
+  [false, false, false, ..., false, false, false]],
+ [[false, true, true, ..., true, true, true],
+  [false, false, true, ..., true, true, true],
+  [false, false, false, ..., true, true, true],
+  ...
+  [false, false, false, ..., false, true, true],
+  [false, false, false, ..., false, false, true],
+  [false, false, false, ..., false, false, false]],
+ [[false, true, true, ..., true, true, true],
+  [false, false, true, ..., true, true, true],
+  [false, false, false, ..., true, true, true],
+  ...
+  [false, false, false, ..., false, true, true],
+  [false, false, false, ..., false, false, true],
+  [false, false, false, ..., false, false, false]]],
+  shape:  [6, 87, 87],
+  device:  Device<Wgpu(DefaultDevice)>,
+  kind:  "Bool",
+  dtype:  "bool(u8)",
+}
+2026-07-20T17:03:43.884203Z ERROR mlgega::model: encoded: Tensor {
+  data:
+[[[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]]],
+  shape:  [6, 87, 384],
+  device:  Device<Autodiff(Wgpu(DefaultDevice))>,
+  kind:  "Float",
+  dtype:  "f32",
+}
+2026-07-20T17:03:43.899525Z ERROR mlgega::model: Output: Tensor {
+  data:
+[[[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]]],
+  shape:  [6, 87, 50260],
+  device:  Device<Autodiff(Wgpu(DefaultDevice))>,
+  kind:  "Float",
+  dtype:  "f32",
+}
+2026-07-20T17:03:43.921950Z  INFO burn_train::learner::supervised::strategies::single::epoch: Iteration 134
+2026-07-20T17:03:43.955176Z ERROR mlgega::model: NaN poisoning detected!
+2026-07-20T17:03:43.955206Z ERROR mlgega::model: Inputs: Tensor {
+  data:
+[[50257, 360, 6532, 75, 360, 13, 44, 13, 34, 13, 22233, 23394, 3216, 1424, 357, 6286, 1737, 3261, 17575, 8, 318, 281, 1605, 21623, 13, 679, 318, 530, 286, 262, 40547, 286, 10359, 1725, 3968, 290, 16636, 1866, 286, 262, 10359, 1725, 1448, 5660, 1906, 35, 13, 44, 13, 34, 13, 50258, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259],
+ [50257, 11294, 292, 402, 4720, 318, 257, 3756, 5627, 8517, 287, 5828, 290, 530, 286, 262, 4387, 287, 9133, 2253, 13, 383, 5834, 318, 7953, 287, 477, 7612, 286, 1486, 2478, 5103, 7124, 4200, 290, 7585, 286, 8384, 1877, 12, 12519, 5627, 13312, 287, 5828, 13, 2080, 4560, 287, 6740, 4736, 1973, 1467, 2585, 402, 4720, 318, 530, 286, 262, 749, 45703, 15070, 1431, 1363, 50034, 287, 5828, 13, 6385, 663, 30839, 262, 1664, 468, 2702, 517, 621, 34091, 13, 830, 5682, 543, 3058, 2148, 5627, 284, 362, 23425, 661, 13],
+ [50257, 383, 28546, 494, 2821, 6550, 1173, 1741, 16038, 29521, 3961, 318, 257, 1029, 1524, 287, 1766, 320, 8664, 382, 32519, 46917, 3794, 9393, 287, 16101, 416, 17998, 417, 2737, 286, 5335, 9543, 330, 5039, 357, 34, 8895, 8, 318, 257, 6510, 12, 8807, 1524, 13, 770, 1524, 318, 3177, 284, 307, 530, 286, 262, 1266, 4266, 287, 262, 1748, 13, 5334, 33600, 318, 705, 14662, 290, 4401, 4458, 50258, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259],
+ [50257, 1041, 38801, 4267, 6086, 35813, 3129, 21307, 318, 257, 6175, 9582, 3939, 541, 18654, 286, 262, 1641, 1041, 38801, 4267, 296, 265, 31718, 42560, 284, 968, 8936, 13, 4930, 850, 35448, 389, 20915, 784, 350, 13, 256, 13, 35813, 3129, 21307, 290, 350, 13, 256, 13, 7421, 1044, 39901, 13, 2964, 38801, 4267, 6086, 35813, 3129, 21307, 460, 1663, 510, 284, 642, 1247, 38813, 411, 890, 290, 362, 13, 20, 1247, 38813, 411, 3094, 13, 50258, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259],
+ [50257, 4806, 9324, 6682, 15734, 12400, 21517, 1222, 4373, 3086, 14205, 318, 257, 15670, 15713, 2568, 1597, 326, 21126, 12188, 12216, 290, 14051, 2568, 5270, 6798, 13, 4806, 9324, 6682, 468, 2344, 4493, 1973, 4505, 4486, 290, 262, 1578, 1829, 13, 50258, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259],
+ [50257, 383, 2097, 379, 642, 1157, 5638, 12735, 3530, 287, 17321, 10140, 318, 530, 286, 262, 1748, 338, 38575, 37726, 48095, 7777, 13, 28477, 287, 49429, 262, 362, 352, 14, 17, 1621, 4898, 5739, 2156, 3033, 23606, 34546, 734, 1621, 9563, 9168, 953, 1131, 276, 11676, 1063, 290, 1588, 18586, 364, 287, 663, 40122, 515, 10359, 9753, 351, 3938, 7190, 3681, 276, 308, 2977, 13, 464, 2156, 373, 5610, 319, 262, 2351, 17296, 286, 30426, 37291, 287, 12113, 13, 50258, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259, 50259]],
+  shape:  [6, 91],
+  device:  Device<Wgpu(DefaultDevice)>,
+  kind:  "Int",
+  dtype:  "i32",
+}
+2026-07-20T17:03:44.008179Z ERROR mlgega::model: embedding_positions: Tensor {
+  data:
+[[[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]]],
+  shape:  [6, 91, 384],
+  device:  Device<Autodiff(Wgpu(DefaultDevice))>,
+  kind:  "Float",
+  dtype:  "f32",
+}
+2026-07-20T17:03:44.024606Z ERROR mlgega::model: embedding_tokens: Tensor {
+  data:
+[[[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [-1.0941653, -0.5881308, 0.50459164, ..., -0.87660056, -1.1283963, 0.12857072],
+  [0.3109079, 0.24315175, 0.5681991, ..., -0.45709834, -1.1469693, -0.07779103],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [2.5853, -0.45958495, -0.8974081, ..., 2.1461806, 1.2925285, -0.67530215],
+  [-0.7141306, -1.4300687, -0.2893788, ..., 0.0014850956, 1.005574, 1.2969905],
+  ...
+  [-0.48866946, -0.22383893, -1.1952348, ..., -2.035661, 0.60150874, -0.99563235],
+  [1.4651704, -0.51496565, 1.495124, ..., -1.0712606, -0.032815207, 1.0883526],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [-0.59881604, -0.6260367, 0.81036234, ..., -0.63503635, 0.05883236, -0.063867226],
+  [0.78300214, -0.41200972, 0.104132146, ..., 0.040485814, 0.099345006, -1.4453704],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [0.53528726, -1.1580592, 0.37574488, ..., 0.9243323, 0.30386466, 0.1451658],
+  [-1.8416533, -0.12612474, 0.5462873, ..., 0.5923736, 0.7172957, 0.10211187],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [-0.17235744, -0.68326193, 1.8212755, ..., -1.0154341, 0.47240984, -1.3464009],
+  [-1.0282354, -0.41757026, -0.34112945, ..., -0.5843991, -0.27604997, 1.0315216],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [-0.59881604, -0.6260367, 0.81036234, ..., -0.63503635, 0.05883236, -0.063867226],
+  [-1.8321196, 0.5179479, 1.7787608, ..., -0.05989645, 2.38415, 0.10473354],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]]],
+  shape:  [6, 91, 384],
+  device:  Device<Autodiff(Wgpu(DefaultDevice))>,
+  kind:  "Float",
+  dtype:  "f32",
+}
+2026-07-20T17:03:44.060685Z ERROR burn_train::learner::application_logger: PANIC => panicked at /home/taishi-sama/.cargo/git/checkouts/burn-6c277d792b0d5d7a/f801667/crates/burn-train/src/renderer/tui/renderer.rs:610:9:
+Killing training from user input.
+2026-07-20T17:03:44.047810Z ERROR mlgega::model: mask_attn: Tensor {
+  data:
+[[[false, true, true, ..., true, true, true],
+  [false, false, true, ..., true, true, true],
+  [false, false, false, ..., true, true, true],
+  ...
+  [false, false, false, ..., false, true, true],
+  [false, false, false, ..., false, false, true],
+  [false, false, false, ..., false, false, false]],
+ [[false, true, true, ..., true, true, true],
+  [false, false, true, ..., true, true, true],
+  [false, false, false, ..., true, true, true],
+  ...
+  [false, false, false, ..., false, true, true],
+  [false, false, false, ..., false, false, true],
+  [false, false, false, ..., false, false, false]],
+ [[false, true, true, ..., true, true, true],
+  [false, false, true, ..., true, true, true],
+  [false, false, false, ..., true, true, true],
+  ...
+  [false, false, false, ..., false, true, true],
+  [false, false, false, ..., false, false, true],
+  [false, false, false, ..., false, false, false]],
+ [[false, true, true, ..., true, true, true],
+  [false, false, true, ..., true, true, true],
+  [false, false, false, ..., true, true, true],
+  ...
+  [false, false, false, ..., false, true, true],
+  [false, false, false, ..., false, false, true],
+  [false, false, false, ..., false, false, false]],
+ [[false, true, true, ..., true, true, true],
+  [false, false, true, ..., true, true, true],
+  [false, false, false, ..., true, true, true],
+  ...
+  [false, false, false, ..., false, true, true],
+  [false, false, false, ..., false, false, true],
+  [false, false, false, ..., false, false, false]],
+ [[false, true, true, ..., true, true, true],
+  [false, false, true, ..., true, true, true],
+  [false, false, false, ..., true, true, true],
+  ...
+  [false, false, false, ..., false, true, true],
+  [false, false, false, ..., false, false, true],
+  [false, false, false, ..., false, false, false]]],
+  shape:  [6, 91, 91],
+  device:  Device<Wgpu(DefaultDevice)>,
+  kind:  "Bool",
+  dtype:  "bool(u8)",
+}
+2026-07-20T17:03:44.064991Z ERROR mlgega::model: encoded: Tensor {
+  data:
+[[[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]]],
+  shape:  [6, 91, 384],
+  device:  Device<Autodiff(Wgpu(DefaultDevice))>,
+  kind:  "Float",
+  dtype:  "f32",
+}
+2026-07-20T17:03:44.096901Z ERROR burn_train::learner::application_logger: PANIC => panicked at /home/taishi-sama/.cargo/git/checkouts/burn-6c277d792b0d5d7a/f801667/crates/burn-train/src/renderer/tui/renderer.rs:126:13:
+Killing training from user input.
+2026-07-20T17:03:44.092674Z ERROR mlgega::model: Output: Tensor {
+  data:
+[[[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]],
+ [[NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  ...
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN],
+  [NaN, NaN, NaN, ..., NaN, NaN, NaN]]],
+  shape:  [6, 91, 50260],
+  device:  Device<Autodiff(Wgpu(DefaultDevice))>,
+  kind:  "Float",
+  dtype:  "f32",
+}
+2026-07-20T17:03:44.116296Z ERROR burn_train::learner::application_logger: PANIC => panicked at /home/taishi-sama/.cargo/git/checkouts/burn-6c277d792b0d5d7a/f801667/crates/burn-train/src/metric/processor/async_wrapper.rs:104:58:
+called `Result::unwrap()` on an `Err` value: SendError(..)

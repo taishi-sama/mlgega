@@ -6,11 +6,9 @@ use burn::{
         attention::{generate_autoregressive_mask, generate_padding_mask},
         loss::CrossEntropyLossConfig,
         transformer::{TransformerEncoder, TransformerEncoderConfig, TransformerEncoderInput},
-    },
-    prelude::*,
-    train::{ClassificationOutput, InferenceStep, TrainOutput, TrainStep},
+    }, prelude::*, tensor::{BoolStore::Native, DType::Bool}, train::{ClassificationOutput, InferenceStep, TrainOutput, TrainStep},
 };
-use log::warn;
+use log::{error, warn};
 
 use crate::{batcher::TrainingTextGenerationBatch, tokenizer::Tokenizer};
 
@@ -176,7 +174,7 @@ impl TextGenerationModel {
         let [batch_size, seq_length] = item.tokens_inputs.dims();
         let device = &self.devices()[0];
 
-        let inputs = item.tokens_inputs.to_device(device);
+        let inputs = item.tokens_inputs.clone().to_device(device);
         let targets = item.targets.to_device(device);
         let mask_pad = item.mask_pad.to_device(device);
 
@@ -186,17 +184,17 @@ impl TextGenerationModel {
 
         let embedding_positions = self.embedding_pos.forward(index_positions);
         let embedding_tokens = self.embedding_token.forward(inputs);
-        let embedding = (embedding_positions + embedding_tokens) / 2;
+        let embedding = (embedding_positions.clone() + embedding_tokens.clone()) / 2;
 
         let mask_attn = generate_autoregressive_mask(batch_size, seq_length, device);
         let encoded = self.transformer.forward(
             TransformerEncoderInput::new(embedding)
                 .mask_pad(mask_pad)
-                .mask_attn(mask_attn),
+                .mask_attn(mask_attn.clone()),
         );
 
-        let output = self.output.forward(encoded);
-        let output_flatten = output.reshape([batch_size * seq_length, self.vocab_size]);
+        let output = self.output.forward(encoded.clone());
+        let output_flatten = output.clone().reshape([batch_size * seq_length, self.vocab_size]);
         let targets_flatten = targets.reshape([batch_size * seq_length]);
         // warn!("{output_flatten}");
         // warn!("{targets_flatten}");
@@ -205,7 +203,17 @@ impl TextGenerationModel {
             .with_pad_tokens(Some(vec![self.pad_token]))
             .init(&output_flatten.device());
         let loss = loss.forward(output_flatten.clone(), targets_flatten.clone());
-
+        let debug = loss.clone().is_finite().all();
+        if !debug.to_data().convert_dtype(Bool(Native)).as_slice::<bool>().unwrap()[0] {
+            let item = item.tokens_inputs;
+            error!("NaN poisoning detected!");
+            error!("Inputs: {item}");
+            error!("embedding_positions: {embedding_positions}");
+            error!("embedding_tokens: {embedding_tokens}");
+            error!("mask_attn: {mask_attn}");
+            error!("encoded: {encoded}");
+            error!("Output: {output}")
+        }
         ClassificationOutput {
             loss,
             output: output_flatten,

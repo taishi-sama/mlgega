@@ -5,7 +5,7 @@ use burn::{
     data::{
         dataloader::DataLoaderBuilder,
         dataset::{Dataset, transform::SamplerDataset},
-    }, lr_scheduler::noam::NoamLrSchedulerConfig, nn::transformer::TransformerEncoderConfig, optim::AdamConfig, prelude::*, train::{
+    }, lr_scheduler::{LrSchedulerRecord, noam::NoamLrSchedulerConfig}, nn::transformer::TransformerEncoderConfig, optim::{AdamConfig, OptimizerRecord}, prelude::*, store::ModuleRecord, train::{
         Learner, SupervisedTraining, metric::{AccuracyMetric, CpuMemory, CudaMetric, LearningRateMetric, LossMetric, PerplexityMetric},
     },
 };
@@ -34,19 +34,14 @@ pub fn train<D: Dataset<TextGenerationItem> + 'static>(
     let batcher = TextGenerationBatcher::new(tokenizer.clone(), config.max_seq_length);
     let device = device.autodiff();
 
-    let mut model = TextGenerationModelConfig::new(
+    let model = TextGenerationModelConfig::new(
         config.transformer.clone(),
         tokenizer.vocab_size(),
         tokenizer.pad_token(),
         config.max_seq_length,
     )
     .init(&device);
-    if fs::exists(format!("{artifact_dir}/model.bpk")).unwrap_or(false) {
-        println!("Existing model found!");
-        model = model.load_file(format!("{artifact_dir}/model.bpk"));
-        println!("Model loaded successfully!");
 
-    }
     let dataloader_train = DataLoaderBuilder::new(batcher.clone())
         .batch_size(config.batch_size)
         .num_workers(16)
@@ -59,7 +54,7 @@ pub fn train<D: Dataset<TextGenerationItem> + 'static>(
 
     let accum = 6; // Effective batch size = 6 * 6 = 32.
     let optim = config.optimizer.init();
-    let lr_scheduler = NoamLrSchedulerConfig::new(0.01 / accum as f64)
+    let lr_scheduler = NoamLrSchedulerConfig::new(1.0)
         .with_warmup_steps(6000)
         .with_model_size(config.transformer.d_model)
         .init()
@@ -81,8 +76,23 @@ pub fn train<D: Dataset<TextGenerationItem> + 'static>(
         .grads_accumulation(accum)
         .num_epochs(config.num_epochs)
         .summary();
-
-    let result = training.launch(Learner::new(model, optim, lr_scheduler));
+    let mut learner = Learner::new(model, optim, lr_scheduler);
+    if fs::exists(format!("{artifact_dir}/model.bpk")).unwrap_or(false) {
+        println!("Existing model found!");
+        learner.load_model(ModuleRecord::load(format!("{artifact_dir}/model.bpk")).unwrap());
+        println!("Model loaded successfully!");
+    }
+    if fs::exists(format!("{artifact_dir}/scheduler.bpk")).unwrap_or(false) {
+        println!("Existing scheduler found!");
+        learner.load_scheduler(LrSchedulerRecord::load(format!("{artifact_dir}/scheduler.bpk")).unwrap());
+        println!("Scheduler loaded successfully!");
+    }
+    if fs::exists(format!("{artifact_dir}/optim.bpk")).unwrap_or(false) {
+        println!("Existing optim found!");
+        learner.load_optim(OptimizerRecord::load(format!("{artifact_dir}/optim.bpk")).unwrap());
+        println!("Optim loaded successfully!");
+    }
+    let result = training.launch(learner);
 
     config.save(format!("{artifact_dir}/config.json")).unwrap();
 

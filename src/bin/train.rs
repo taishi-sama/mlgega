@@ -13,8 +13,8 @@ use burn::tensor::Element;
 fn main() {
     let transformer_config = burn::nn::transformer::TransformerEncoderConfig::new(384, 1536, 12, 6);
 
-    let mut device: Device = Device::wgpu(burn::tensor::DeviceKind::DefaultDevice);
-    // let mut device = Device::cuda(DeviceIndex::Default);
+    // let mut device: Device = Device::wgpu(burn::tensor::DeviceKind::DefaultDevice);
+    let mut device = Device::cuda(DeviceIndex::Default);
     let config = ExperimentConfig::new(
         transformer_config.with_norm_first(true),
         burn::optim::AdamConfig::new().with_weight_decay(Some(WeightDecayConfig::new(1.0e-6))),

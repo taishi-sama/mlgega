@@ -14,6 +14,30 @@ use crate::{batcher::TrainingTextGenerationBatch, tokenizer::Tokenizer};
 
 use rand::{Rng, random};
 
+/// Applies a repetition penalty to the raw logits.
+/// A penalty of 1.0 means no penalty. 1.2 is a strong penalty.
+pub fn apply_repetition_penalty(
+    logits: &mut [f32], 
+    generated_tokens: &[usize], 
+    penalty: f32
+) {
+    if penalty <= 1.0 {
+        return;
+    }
+
+    for &token_id in generated_tokens {
+        let logit = logits[token_id];
+        
+        // If the logit is positive, divide to shrink it toward zero.
+        // If the logit is negative, multiply to push it further negative.
+        logits[token_id] = if logit > 0.0 {
+            logit / penalty
+        } else {
+            logit * penalty
+        };
+    }
+}
+
 fn sample_logits(logits: &[f32], temperature: f32, top_k: usize) -> usize {
     // 1. Pair each logit with its original vocabulary index
     let mut logits_with_indices: Vec<(usize, f32)> = logits
@@ -92,6 +116,7 @@ impl TextGenerationModelConfig {
         let transformer = self.transformer.init(device);
         let embedding_token =
             EmbeddingConfig::new(self.vocab_size, self.transformer.d_model).init(device);
+        
         let embedding_pos =
             EmbeddingConfig::new(self.max_seq_length, self.transformer.d_model).init(device);
 
@@ -119,8 +144,9 @@ impl TextGenerationModel {
         }
         
         // Define generation hyperparameters
-        let temperature = 0.8; // 0.8 is a good default for creative but coherent text
-        let top_k = 40;        // Only sample from the top 40 most likely words
+        let temperature = 0.4;          // Bumped slightly to work well with penalty
+        let top_k = 40;                 // Only sample from top 40 words
+        let repetition_penalty = 1.05;  // 1.10 to 1.20 works best for this model size
         
         for _ in 0..max_new_tokens {
             let seq_length = tokens_list.len();
@@ -133,7 +159,6 @@ impl TextGenerationModel {
             let embedding_positions = self.embedding_pos.forward(index_positions);
             let embedding_tokens = self.embedding_token.forward(tokens_tensor);
             
-            // REMEMBER: No dividing by 2!
             let embedding = embedding_positions + embedding_tokens; 
 
             let mask_attn = generate_autoregressive_mask(1, seq_length, device);
@@ -151,12 +176,16 @@ impl TextGenerationModel {
             // 2. Flatten the tensor so we can extract it to CPU: Shape [Vocab]
             let logits_flat = last_token_logits.flatten::<1>(0, 2);
             
-            // 3. Extract the raw f32 data
+            // 3. Extract the raw f32 data into a mutable Vec
             let logits_data = logits_flat.into_data();
             let logits_slice = logits_data.as_slice::<f32>().expect("Failed to cast logits to f32");
+            let mut logits_vec = logits_slice.to_vec();
             
-            // 4. Sample!
-            let next_token_id = sample_logits(logits_slice, temperature, top_k);
+            // 4. Apply Repetition Penalty to tokens already in context
+            apply_repetition_penalty(&mut logits_vec, &tokens_list, repetition_penalty);
+            
+            // 5. Sample!
+            let next_token_id = sample_logits(&logits_vec, temperature, top_k);
             
             tokens_list.push(next_token_id);
             

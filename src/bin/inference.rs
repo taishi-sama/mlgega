@@ -25,31 +25,14 @@ fn main() {
     let model = model_config
         .init(&device)
         .load_file("../text-generation/model.bpk");
-    let mut s = "Rock is the third studio album by French nu metal band ".to_owned();
-    // while true {
-    //     let inf = model.forward_inference(tokenizer.clone(), &s);
-    //     s += &inf;
-    //     println!("{}", s);
-    //     let mut t = "".to_owned();
-    //     io::stdin().read_line(&mut t).unwrap();
-    // }
-    let result =  model.generate(tokenizer, &s, 10);
-
-    println!("{}", result)
-    // let config = ExperimentConfig::new(
-    //     transformer_config.with_norm_first(true),
-    //     burn::optim::AdamConfig::new().with_weight_decay(Some(WeightDecayConfig::new(1.0e-6))),
-    // );
-
-    // device
-    //     .configure(DeviceConfig::default().float_dtype(f32::dtype()))
-    //     .unwrap();
-
-    // training::train::<DbPediaDataset>(
-    //     device,
-    //     DbPediaDataset::train(),
-    //     DbPediaDataset::test(),
-    //     config,
-    //     "/home/taishi-sama/Desktop/projects/text-generation",
-    // );
+    let s = "Rock is the third studio album by French nu metal band ".to_owned();
+    let result =  model.generate(tokenizer.clone(), &s, 250);
+    println!("{}", result);
+    loop {
+        let mut t = String::new();
+        io::stdin().read_line(&mut t).unwrap();
+        t = t.trim_end_matches(&['\n', '\r']).to_owned();
+        let result =  model.generate(tokenizer.clone(), &t, 250);
+        println!("{result}")
+    }
 }

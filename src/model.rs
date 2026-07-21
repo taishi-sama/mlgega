@@ -159,7 +159,7 @@ impl TextGenerationModel {
             let embedding_positions = self.embedding_pos.forward(index_positions);
             let embedding_tokens = self.embedding_token.forward(tokens_tensor);
             
-            let embedding = embedding_positions + embedding_tokens; 
+            let embedding = (embedding_positions + embedding_tokens) / 2; 
 
             let mask_attn = generate_autoregressive_mask(1, seq_length, device);
             
